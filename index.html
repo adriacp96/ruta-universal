@@ -1386,6 +1386,28 @@ button:focus-visible,a:focus-visible,summary:focus-visible{
 }
 .sr-pin.extra{background:#fff;color:var(--sr-ink);border-color:var(--sr);box-shadow:0 3px 10px rgba(10,25,20,.45),inset 0 0 0 1.5px var(--sr)}
 .sr-pin.dim{opacity:.15}
+.sr-pin.maybe{background:#fff;border-style:dashed;border-color:#b58900;color:#5c4300}
+.sr-all-link{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:10px;
+  background:#fff8d6;color:#4a3a00;border:2px solid var(--sr);border-radius:14px;
+  font-weight:900;font-size:15px;min-height:50px;padding:11px 14px}
+@media (prefers-color-scheme:dark){ .sr-all-link{background:#3a3208;color:#ffeeb0} }
+.sr-cols{display:grid;gap:16px;margin-top:12px}
+@media (min-width:800px){ .sr-cols{grid-template-columns:1fr 1fr} }
+.sr-cols h3{margin:0 0 8px;font-size:17px;font-weight:900}
+.sr-list{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.sr-list li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;padding:9px 0;border-top:1px solid var(--hairline);align-items:start}
+.sr-list li:first-child{border-top:0;padding-top:2px}
+.sr-name{font-weight:800;color:var(--ink);font-size:15px;line-height:1.3}
+.sr-where{grid-column:1/-1;font-size:13.5px;line-height:1.45;color:var(--ink-2)}
+.sr-status{flex:none;font-size:11px;font-weight:900;letter-spacing:.03em;text-transform:uppercase;
+  border-radius:999px;padding:4px 9px;line-height:1.2;white-space:nowrap}
+.sr-status.yes{background:var(--sr);color:var(--sr-ink)}
+.sr-status.maybe{background:#fff8d6;color:#6b4e00;border:1.5px dashed #b58900}
+.sr-status.no{background:var(--surface-3);color:var(--ink-2)}
+.sr-status.closed{background:var(--warn-bg);color:var(--warn-ink);border:1.5px solid var(--warn-edge)}
+@media (prefers-color-scheme:dark){ .sr-status.maybe{background:#3a3208;color:#ffeeb0} }
+#todas-sr{scroll-margin-top:96px}
+@media (max-width:899px){ .wrap{padding-bottom:calc(124px + var(--safe-b))} }
 .sr-pin:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
 .legend .sr-legend{
   display:inline-flex;align-items:center;justify-content:center;background:var(--sr);color:var(--sr-ink);
@@ -1440,7 +1462,7 @@ button:focus-visible,a:focus-visible,summary:focus-visible{
     </div>
     <div class="rule">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15.914 4a1.5 1.5 0 0 0-2.474-1.561l-9 9A1.5 1.5 0 0 0 5.5 14h4.002a.5.5 0 0 1 .471.666L8.086 20a1.5 1.5 0 0 0 2.475 1.56l9-9A1.5 1.5 0 0 0 18.5 10h-3.997a.5.5 0 0 1-.472-.667z"/></svg>
-      <p><strong>Regla de oro: busca siempre la «cola de 1 persona»</strong> (en los carteles pone <em>Single Rider</em>). Si vas solo/a es muchísimo más rápida. Ojo: a veces la cierran si hay mucha gente; si está cerrada, cola normal o salta esa atracción. En el mapa, la pastilla amarilla <strong>SR</strong> marca cada entrada Single Rider de tu ruta y de los extras. <strong>Sin single-rider fiable: Hagrid's</strong> (no la busques, cola normal), <strong>Hippogriff, Villain-Con y Minion Mayhem</strong> tampoco tienen, y la de <strong>VelociCoaster está cerrada</strong>. Forbidden Journey <strong>sí</strong> tiene: dentro del castillo, tras las taquillas, escaleras de la izquierda. Y si te encantan las montañas rusas: <strong>ninguna coaster se recorta por un espectáculo</strong>; antes caen Bourne, Transformers o la foto larga con los Minions. Y de noche, <strong>Hulk es intocable</strong>: si algo se retrasa se recorta Spider-Man, la repetición de Hulk e incluso se acorta la espera para CineSational, pero Hulk se hace seguro.</p>
+      <p><strong>Regla de oro: busca siempre la «cola de 1 persona»</strong> (en los carteles pone <em>Single Rider</em>). Si vas solo/a es muchísimo más rápida. Ojo: a veces la cierran si hay mucha gente; si está cerrada, cola normal o salta esa atracción. En el mapa, la pastilla amarilla <strong>SR</strong> marca <strong>todas</strong> las entradas Single Rider de <strong>ambos parques</strong> (también las que no están en tu ruta); <strong>SR?</strong> = intermitente o solo según feed. <strong>Hagrid's: SR solo según feed, sin fiarte</strong> (apareció en el feed del 19 dic, pero otras fuentes dicen que está suspendida: cola normal a primera hora y, si al llegar el cartel SR está abierto, aprovéchalo por la derecha), <strong>Hippogriff, Villain-Con y Minion Mayhem</strong> tampoco tienen, y la de <strong>VelociCoaster está cerrada</strong>. Forbidden Journey <strong>sí</strong> tiene: dentro del castillo, tras las taquillas, escaleras de la izquierda. Y si te encantan las montañas rusas: <strong>ninguna coaster se recorta por un espectáculo</strong>; antes caen Bourne, Transformers o la foto larga con los Minions. Y de noche, <strong>Hulk es intocable</strong>: si algo se retrasa se recorta Spider-Man, la repetición de Hulk e incluso se acorta la espera para CineSational, pero Hulk se hace seguro.</p>
     </div>
   </header>
 
@@ -1564,7 +1586,8 @@ button:focus-visible,a:focus-visible,summary:focus-visible{
       <p class="map-loc-status" id="mapLocStatus" hidden></p>
       <div class="legend">
         <span><span class="sr-legend">SR</span>Entrada Single Rider (cola de 1 persona)</span>
-        <span><span class="sr-legend" style="background:#fff;box-shadow:inset 0 0 0 2px var(--sr)">SR</span>Extra con SR: Spider-Man / Transformers</span>
+        <span><span class="sr-legend" style="background:#fff;box-shadow:inset 0 0 0 2px var(--sr)">SR</span>Fuera de tu ruta, con SR</span>
+        <span><span class="sr-legend" style="background:#fff;border-style:dashed;border-color:#b58900;color:#5c4300">SR?</span>Intermitente / según feed</span>
         <span><span class="geo-legend-dot"></span>Punto azul = tú (aprox. sobre el plano ilustrado)</span>
         <span><span class="dash-now"></span>Línea rosa = ve por aquí AHORA</span>
         <span><span class="dash"></span>Resto del día</span>
@@ -1572,7 +1595,8 @@ button:focus-visible,a:focus-visible,summary:focus-visible{
         <span><span class="dot" style="background:#9a4a08"></span>Tarde</span>
         <span><span class="dot" style="background:#3d2a75"></span>Noche</span>
       </div>
-      <p class="map-credit">Planos oficiales ilustrados de Universal Orlando. La línea va por los caminos reales de cada parque, sin cruzar el lago ni edificios. Toca cualquier número o pastilla SR para ver esa parada y dónde está exactamente la entrada Single Rider. Sin SR: Hagrid's (no fiable), Hippogriff, VelociCoaster (cerrada), Villain-Con y Minion Mayhem. Las paradas 1 y 2 son en tu hotel, antes de entrar.</p>
+      <p class="map-credit">Planos oficiales ilustrados de Universal Orlando. La línea va por los caminos reales de cada parque, sin cruzar el lago ni edificios. Toca cualquier número para ver esa parada; toca una pastilla SR de tu ruta para ir a su parada, y una SR de fuera de la ruta para ver la lista completa. Están marcadas <strong>todas</strong> las single-rider de ambos parques: en Islands, Forbidden Journey, Hulk, Spider-Man y Doctor Doom (Hagrid's y Dudley, SR? según feed/intermitente); en Studios, Gringotts, la Momia, Men in Black y Transformers. Sin pin porque su SR está cerrada hoy: VelociCoaster, Kong y Jurassic River Adventure (atracción cerrada). Las paradas 1 y 2 son en tu hotel, antes de entrar.</p>
+      <button class="sr-all-link" id="srAllBtn" type="button">Ver todas las single-rider de ambos parques →</button>
     </section>
 
     <section class="timeline" aria-label="Lista del día">
@@ -1621,8 +1645,8 @@ button:focus-visible,a:focus-visible,summary:focus-visible{
             <div class="coaster-rank">N.º 3 · Islands · Parada 4, la primera</div>
             <h3>Hagrid's Magical Creatures</h3>
             <div class="intensity" aria-label="Intensidad 4 de 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><b>Lanzamientos + caída</b></div>
-            <div class="coaster-meta"><span>Cola hoy: 60–120 min</span><span>Sin single-rider fiable</span><span>Taquillas gratis</span></div>
-            <p><strong>Single rider: sin single-rider fiable</strong> — no cuentes con ella ni la busques: cola normal a primera hora. <strong>Asiento:</strong> pide la <strong>moto</strong> — vas delante conduciendo, con más aire y más giro. El sidecar va más bajo y recogido. Sin single-rider fiable: por eso va a las 09:00 y nunca se salta.</p>
+            <div class="coaster-meta"><span>Cola hoy: 60–120 min</span><span>SR? solo según feed</span><span>Taquillas gratis</span></div>
+            <p><strong>Single rider: solo según feed</strong> — apareció en el feed del 19 dic pero otras fuentes dicen que está suspendida: no cuentes con ella, cola normal a primera hora; si el cartel SR está abierto, entrada por la derecha y vas en el sidecar. <strong>Asiento:</strong> pide la <strong>moto</strong> — vas delante conduciendo, con más aire y más giro. El sidecar va más bajo y recogido. Sin SR fiable: por eso va a las 09:00 y nunca se salta.</p>
           </div>
         </article>
         <article class="coaster-card">
@@ -1711,19 +1735,56 @@ button:focus-visible,a:focus-visible,summary:focus-visible{
       <p>Ve al baño <strong>antes</strong> de entrar en cada cola larga.</p>
     </section>
 
-    <section class="info-box">
-      <h2>Single Rider: todas las entradas de tu día <span class="tag">SR en el mapa</span></h2>
-      <p>La pastilla amarilla <strong>SR</strong> del mapa marca cada entrada Single Rider (cola de 1 persona) de tu ruta; la pastilla blanca SR marca los extras. Universal abre y cierra estas colas según el día: si el cartel SR está cerrado, cola normal o salta esa atracción.</p>
-      <ul>
-        <li><strong>Forbidden Journey (parada 5) · SR sí:</strong> dentro del castillo, tras dejar la mochila en taquillas, sube las <strong>escaleras de la izquierda</strong> siguiendo los carteles Single Rider. <strong>Flight of the Hippogriff, en la misma parada: sin single-rider.</strong></li>
-        <li><strong>Escape from Gringotts (parada 8) · SR sí:</strong> el <strong>hueco de más a la derecha</strong> de la entrada, bajo el dragón.</li>
-        <li><strong>Revenge of the Mummy (parada 10) · SR sí:</strong> sigue los carteles SR y entra por las <strong>puertas del centro</strong> del Museum of Antiquities.</li>
-        <li><strong>Hulk (parada 16, 19:30 intocable) · SR sí:</strong> carril de la <strong>izquierda</strong> de la entrada; tras el detector de metales, carteles SR / pregunta al empleado y sube por las escaleras de Single Rider.</li>
-        <li><strong>Spider-Man (extra junto a Hulk) · SR sí:</strong> entra por la <strong>izquierda</strong>; la cola SR va por el pasillo que une la salida con la tienda.</li>
-        <li><strong>Transformers (extra junto a Minion Land) · SR sí:</strong> entra en el cuartel NEST por el <strong>carril del centro</strong> y pregunta al empleado si Single Rider está abierta.</li>
-        <li><strong>Sin single-rider — no la busques:</strong> Hagrid's (sin SR fiable: cola normal a primera hora), Flight of the Hippogriff, VelociCoaster (su SR está cerrada), Villain-Con Minion Blast, Despicable Me Minion Mayhem y Trolls Trollercoaster.</li>
-      </ul>
-      <p style="margin-top:9px;font-size:13px">Comprobado el 26 dic 2026: la web oficial de Universal marca «Single Rider Available» en <a href="https://www.universalorlando.com/web/en/gb/things-to-do/rides-attractions/harry-potter-and-the-forbidden-journey" target="_blank" rel="noopener">Forbidden Journey</a> y <a href="https://www.universalorlando.com/web/en/gb/things-to-do/rides-attractions/harry-potter-and-the-escape-from-gringotts" target="_blank" rel="noopener">Gringotts</a>; el resto, con las entradas exactas, según <a href="https://www.undercovertourist.com/blog/single-rider-lines-universal-orlando/" target="_blank" rel="noopener">Undercover Tourist</a> y <a href="https://touringplans.com/universal-orlando/single-rider" target="_blank" rel="noopener">TouringPlans</a> (actualizado el 7 dic 2026). Manda el cartel de la entrada ese día.</p>
+    <section class="info-box wide" id="todas-sr">
+      <h2>Todas las single-rider <span class="tag">Ambos parques · SR en el mapa</span></h2>
+      <p>Absolutamente todas, atracción por atracción, comprobadas el <strong>26 dic 2026</strong>. En el mapa: pastilla <strong>SR</strong> amarilla = en tu ruta, blanca = fuera de tu ruta, <strong>SR?</strong> = intermitente o solo según feed. Universal abre y cierra estas colas según el día y la hora: <strong>manda el cartel de la entrada</strong>; si está cerrado, cola normal o pregunta al empleado.</p>
+      <div class="sr-cols">
+        <div>
+          <h3>Islands of Adventure</h3>
+          <ul class="sr-list">
+            <li><span class="sr-name">The Incredible Hulk Coaster · parada 16, 19:30 intocable</span><span class="sr-status yes">SR sí</span><span class="sr-where">Carril de la <strong>izquierda</strong> de la entrada; tras el detector de metales sigue los carteles SR / pregunta al empleado y sube por las escaleras de Single Rider.</span></li>
+            <li><span class="sr-name">Doctor Doom's Fearfall</span><span class="sr-status yes">SR sí</span><span class="sr-where">Sube las <strong>escaleras a la izquierda de la entrada</strong>, junto a Spider-Man en Marvel.</span></li>
+            <li><span class="sr-name">The Amazing Adventures of Spider-Man</span><span class="sr-status yes">SR sí</span><span class="sr-where">Entra por la <strong>izquierda</strong>; la cola SR va por el pasillo que une la salida con la tienda. Puede abrir y cerrar varias veces al día.</span></li>
+            <li><span class="sr-name">Harry Potter and the Forbidden Journey · parada 5</span><span class="sr-status yes">SR sí</span><span class="sr-where">Dentro del castillo: deja la mochila en taquillas y sube las <strong>escaleras de la izquierda</strong> siguiendo los carteles Single Rider.</span></li>
+            <li><span class="sr-name">Hagrid's Magical Creatures · parada 4</span><span class="sr-status maybe">SR? según feed</span><span class="sr-where">El feed de colas la listó el 19 dic y la entrada sería por la <strong>derecha</strong> de la cola, pero otras fuentes dicen que está suspendida desde 2025. <strong>No cuentes con ella:</strong> cola normal a primera hora; si el cartel SR está abierto al llegar, úsala (en SR siempre vas en el sidecar, no en la moto).</span></li>
+            <li><span class="sr-name">Dudley Do-Right's Ripsaw Falls</span><span class="sr-status maybe">SR? intermitente</span><span class="sr-where">Cuando la abren, la entrada SR está <strong>junto a la entrada principal y la de Express</strong> en Toon Lagoon. El feed del 19 dic no la listaba: mira el cartel. Te mojas seguro.</span></li>
+            <li><span class="sr-name">Jurassic World VelociCoaster · parada 6</span><span class="sr-status closed">SR cerrada</span><span class="sr-where">La cerraron y el cartel SR ya no está en la entrada (visto en oct 2026): <strong>no la busques</strong>, cola normal o Express.</span></li>
+            <li><span class="sr-name">Skull Island: Reign of Kong</span><span class="sr-status closed">SR cerrada</span><span class="sr-where">Cerrada indefinidamente según empleados en sep 2026, aunque la app oficial tardó en reflejarlo. Cola normal o Express; pregunta al empleado por si hubiera pase de atracción suelta.</span></li>
+            <li><span class="sr-name">Jurassic Park River Adventure</span><span class="sr-status closed">Atracción cerrada</span><span class="sr-where">Cerrada por mantenimiento hasta el <strong>27 ene 2027</strong> según Universal, así que hoy no hay SR que valga. Cuando abra, su SR entraba por la izquierda, donde empieza Express.</span></li>
+            <li><span class="sr-name">Popeye &amp; Bluto's Bilge-Rat Barges</span><span class="sr-status no">Sin SR</span><span class="sr-where">Cola normal o Express. Te empapas entero.</span></li>
+            <li><span class="sr-name">Flight of the Hippogriff · parada 5</span><span class="sr-status no">Sin SR</span><span class="sr-where">Cola normal, y solo si marca ≤30 min.</span></li>
+            <li><span class="sr-name">Storm Force Accelatron</span><span class="sr-status no">Sin SR</span><span class="sr-where">Cola normal; suele ser corta.</span></li>
+            <li><span class="sr-name">Pteranodon Flyers</span><span class="sr-status no">Sin SR</span><span class="sr-where">Sin SR y con restricciones de altura para adultos sin niño: en la práctica, sáltala.</span></li>
+            <li><span class="sr-name">The Cat in the Hat</span><span class="sr-status no">Sin SR</span><span class="sr-where">Cola normal o Express, en Seuss Landing.</span></li>
+            <li><span class="sr-name">The High in the Sky Seuss Trolley Train Ride</span><span class="sr-status no">Sin SR</span><span class="sr-where">Cola normal o Express.</span></li>
+            <li><span class="sr-name">One Fish, Two Fish, Red Fish, Blue Fish</span><span class="sr-status no">Sin SR</span><span class="sr-where">Cola normal; atracción infantil de agua.</span></li>
+            <li><span class="sr-name">Caro-Seuss-el</span><span class="sr-status no">Sin SR</span><span class="sr-where">Cola normal; carrusel infantil.</span></li>
+            <li><span class="sr-name">Hogwarts Express · Hogsmeade</span><span class="sr-status no">Sin SR</span><span class="sr-where">Es transporte entre parques: una sola cola con tu entrada park-to-park.</span></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Universal Studios Florida</h3>
+          <ul class="sr-list">
+            <li><span class="sr-name">Harry Potter and the Escape from Gringotts · parada 8</span><span class="sr-status yes">SR sí</span><span class="sr-where">El <strong>hueco de más a la derecha</strong> de la entrada, bajo el dragón. Aquí ahorra muchísimo: úsala siempre que esté abierta.</span></li>
+            <li><span class="sr-name">Revenge of the Mummy · parada 10</span><span class="sr-status yes">SR sí</span><span class="sr-where">Sigue los carteles SR y entra por las <strong>puertas del centro</strong> del Museum of Antiquities, entre la cola normal y Express.</span></li>
+            <li><span class="sr-name">MEN IN BLACK Alien Attack</span><span class="sr-status yes">SR sí</span><span class="sr-where">Entra por el <strong>carril de más a la derecha</strong> de la entrada, en World Expo (fondo del parque, junto a Springfield). Deja la mochila en taquillas.</span></li>
+            <li><span class="sr-name">TRANSFORMERS: The Ride-3D</span><span class="sr-status maybe">SR sí · según feed no</span><span class="sr-where">Universal la lista con SR y la entrada es el <strong>carril del centro</strong> del cuartel NEST, junto a Minion Land: pregunta al empleado si está abierta. Ojo: en el feed del 19 dic no aparecía, así que puede estar cerrada ese día.</span></li>
+            <li><span class="sr-name">Despicable Me Minion Mayhem · parada 11</span><span class="sr-status no">Sin SR</span><span class="sr-where">Sin SR en las listas actuales de dic 2026 (TouringPlans aún la lista: si ves cartel SR, aprovéchalo). Cola normal o Express.</span></li>
+            <li><span class="sr-name">Illumination's Villain-Con Minion Blast · parada 11</span><span class="sr-status no">Sin SR</span><span class="sr-where">Sin SR: avanzas disparando sobre una cinta, la cola se mueve sola.</span></li>
+            <li><span class="sr-name">Race Through New York Starring Jimmy Fallon</span><span class="sr-status no">Sin SR</span><span class="sr-where">Sin SR: cola normal o Express, con sala de espera por grupos.</span></li>
+            <li><span class="sr-name">The Simpsons Ride</span><span class="sr-status no">Sin SR</span><span class="sr-where">Sin SR en las listas actuales de dic 2026 (TouringPlans la da como intermitente: mira el cartel). Cola normal o Express.</span></li>
+            <li><span class="sr-name">Kang &amp; Kodos' Twirl 'n' Hurl</span><span class="sr-status no">Sin SR</span><span class="sr-where">Cola normal; atracción giratoria infantil en Springfield.</span></li>
+            <li><span class="sr-name">E.T. Adventure</span><span class="sr-status no">Sin SR</span><span class="sr-where">Sin SR en las listas actuales de dic 2026 (TouringPlans la da como intermitente: mira el cartel). Cola normal o Express.</span></li>
+            <li><span class="sr-name">Trolls Trollercoaster · DreamWorks Land</span><span class="sr-status no">Sin SR</span><span class="sr-where">Cola normal, y solo como extra si marca ≤15 min.</span></li>
+            <li><span class="sr-name">DreamWorks Land (Shrek, Kung Fu Panda, shows)</span><span class="sr-status no">Sin SR</span><span class="sr-where">Zonas de juego y espectáculos: no hay cola SR.</span></li>
+            <li><span class="sr-name">The Bourne Stuntacular</span><span class="sr-status no">Sin SR</span><span class="sr-where">Es un espectáculo con horarios: entra con tiempo a la función, sin SR.</span></li>
+            <li><span class="sr-name">Hogwarts Express · King's Cross</span><span class="sr-status no">Sin SR</span><span class="sr-where">Transporte entre parques: una sola cola con tu entrada park-to-park.</span></li>
+            <li><span class="sr-name">Fast &amp; Furious – Supercharged</span><span class="sr-status closed">Cerrada para siempre</span><span class="sr-where">Cerró definitivamente el <strong>17 ago 2026</strong>: ya no existe, aunque alguna lista vieja aún la nombre con SR.</span></li>
+            <li><span class="sr-name">Hollywood Rip Ride Rockit</span><span class="sr-status closed">Cerrada para siempre</span><span class="sr-where">Cerró en 2025: tampoco existe ya, aunque listas viejas la sigan nombrando.</span></li>
+          </ul>
+        </div>
+      </div>
+      <p style="margin-top:11px;font-size:13px">Fuentes, comprobado el 26 dic 2026: web oficial de Universal («Single Rider Available» en <a href="https://www.universalorlando.com/web/en/gb/things-to-do/rides-attractions/harry-potter-and-the-forbidden-journey" target="_blank" rel="noopener">Forbidden Journey</a> y <a href="https://www.universalorlando.com/web/en/gb/things-to-do/rides-attractions/harry-potter-and-the-escape-from-gringotts" target="_blank" rel="noopener">Gringotts</a>, y cierre de <a href="https://www.universalorlando.com/web/en/gb/things-to-do/rides-attractions/jurassic-park-river-adventure" target="_blank" rel="noopener">Jurassic Park River Adventure</a> hasta el 27 ene 2027); entradas exactas según <a href="https://www.undercovertourist.com/blog/single-rider-lines-universal-orlando/" target="_blank" rel="noopener">Undercover Tourist</a>; lista y la intermitencia de Dudley, Simpsons y E.T. según <a href="https://touringplans.com/universal-orlando/single-rider" target="_blank" rel="noopener">TouringPlans</a> (7 dic 2026, aún nombra atracciones ya cerradas); y el feed de colas del 19 dic 2026 vía <a href="https://whistlewhileyouwork.com/guides/universal-orlando-single-rider/" target="_blank" rel="noopener">lectura del feed</a> y <a href="https://orlandowaittime.universalnewsnow.com/guides/universal-orlando-single-rider-lines" target="_blank" rel="noopener">Orlando Wait Time</a> (cierres de SR de VelociCoaster y Kong). Donde las fuentes discrepan va marcado «según feed». Manda el cartel de la entrada ese día.</p>
     </section>
 
     <section class="info-box">
@@ -2145,8 +2206,8 @@ var routeSvg = document.getElementById("routeSvg");
    Forbidden Journey y Gringotts; Undercover Tourist / TouringPlans para el
    resto de entradas exactas). status: yes = hay SR, none = sin SR. */
 var STOP_SR = {
-  4:{status:"none", badge:"Sin SR", list:"Sin single-rider",
-     text:"<strong>Single rider:</strong> Sin single-rider fiable en Hagrid's — no la busques: cola normal a primera hora."},
+  4:{status:"none", badge:"SR? según feed", list:"SR solo según feed",
+     text:"<strong>Single rider:</strong> En Hagrid's solo <strong>según feed</strong> (apareció el 19 dic; otras fuentes dicen que está suspendida): <strong>no cuentes con ella</strong>, cola normal a primera hora. Si al llegar el cartel SR está abierto, entrada por la <strong>derecha</strong> y vas en el sidecar."},
   5:{status:"yes", badge:"SR · Forbidden", list:"SR Forbidden · Hippogriff sin SR",
      text:"<strong>Single rider:</strong> Hippogriff, <strong>sin single-rider</strong> (cola normal, solo si ≤30 min). Forbidden Journey, <strong>SR sí</strong>: entrada dentro del castillo — deja la mochila en taquillas y sube las <strong>escaleras de la izquierda</strong> siguiendo los carteles Single Rider."},
   6:{status:"none", badge:"Sin SR", list:"Sin single-rider (cerrada)",
@@ -2162,16 +2223,22 @@ var STOP_SR = {
 };
 /* Pastillas SR del mapa: ruta (amarillas) y extras (blancas).
    x/y en % sobre el plano oficial ilustrado, junto a cada atracción. */
+/* Todas las SR de ambos parques. extra = fuera de la ruta (blanca, lleva a
+   Info > Todas las single-rider); maybe = SR? intermitente / según feed. */
 var SR_MARKERS = [
   {park:"islands", phase:"morning", x:68.6, y:21.8, stop:5,  label:"Single Rider de Forbidden Journey, parada 5: dentro del castillo, tras las taquillas, escaleras de la izquierda"},
+  {park:"islands", phase:"morning", x:77.6, y:28.6, stop:4, maybe:true, label:"Single Rider de Hagrid's, parada 4, solo según feed: entrada por la derecha si el cartel está abierto. No cuentes con ella"},
+  {park:"islands", phase:"morning", x:29.6, y:48.6, extra:true, maybe:true, label:"Single Rider intermitente de Dudley Do-Right's Ripsaw Falls, en Toon Lagoon: junto a la entrada principal y la de Express, solo si el cartel está abierto. Ver todas las single-rider"},
   {park:"studios", phase:"midday",  x:90.5, y:25.2, stop:8,  label:"Single Rider de Gringotts, parada 8: hueco de más a la derecha de la entrada"},
   {park:"studios", phase:"midday",  x:48.8, y:38.4, stop:10, label:"Single Rider de la Momia, parada 10: puertas del centro del Museum of Antiquities"},
-  {park:"studios", phase:"midday",  x:34.6, y:57.6, stop:11, extra:true, label:"Extra con Single Rider: Transformers, junto a Minion Land. Entrada por el carril del centro del cuartel NEST"},
+  {park:"studios", phase:"midday",  x:34.6, y:57.6, stop:11, extra:true, maybe:true, label:"Extra con Single Rider según Universal (en el feed del 19 dic no aparecía): Transformers, junto a Minion Land. Entrada por el carril del centro del cuartel NEST, pregunta al empleado si está abierta"},
+  {park:"studios", phase:"midday",  x:95.8, y:60.6, extra:true, label:"Single Rider de Men in Black Alien Attack, en World Expo: carril de más a la derecha de la entrada. Ver todas las single-rider"},
   {park:"islands", phase:"night",   x:53.8, y:75.4, stop:16, label:"Single Rider de Hulk, parada 16: carril de la izquierda y escaleras SR tras el detector de metales"},
-  {park:"islands", phase:"night",   x:42.8, y:73.2, stop:16, extra:true, label:"Extra con Single Rider: Spider-Man, junto a Hulk. Entrada por la izquierda, pasillo de la salida a la tienda"}
+  {park:"islands", phase:"night",   x:42.8, y:73.2, stop:16, extra:true, label:"Extra con Single Rider: Spider-Man, junto a Hulk. Entrada por la izquierda, pasillo de la salida a la tienda"},
+  {park:"islands", phase:"night",   x:45.6, y:66.2, extra:true, label:"Single Rider de Doctor Doom's Fearfall, en Marvel junto a Spider-Man: escaleras a la izquierda de la entrada. Ver todas las single-rider"}
 ];
 var PHOTO_SR = {
-  hagrid:["Sin single-rider","none"], forbidden:["SR · escaleras izquierda tras taquillas",""],
+  hagrid:["SR? según feed · no fiable","none"], forbidden:["SR · escaleras izquierda tras taquillas",""],
   hippogriff:["Sin single-rider","none"], veloci:["Sin single-rider · cerrada","none"],
   gringotts:["SR · hueco de la derecha",""], mummy:["SR · puertas del centro",""],
   villaincon:["Sin single-rider","none"], mayhem:["Sin single-rider","none"],
@@ -2196,14 +2263,18 @@ STOPS.forEach(function(s, i){
 var srPins = [];
 SR_MARKERS.forEach(function(m){
   var b = document.createElement("button");
-  b.className = "sr-pin" + (m.extra ? " extra" : "");
+  b.className = "sr-pin" + (m.extra ? " extra" : "") + (m.maybe ? " maybe" : "");
   b.style.left = m.x + "%";
   b.style.top = m.y + "%";
-  b.textContent = "SR";
+  b.textContent = m.maybe ? "SR?" : "SR";
   b.title = m.label;
   b.setAttribute("aria-label", m.label);
   if (m.park !== currentPark) b.style.display = "none";
-  b.addEventListener("click", function(ev){ ev.stopPropagation(); select(m.stop - 1, false); });
+  b.addEventListener("click", function(ev){
+    ev.stopPropagation();
+    if (m.stop) select(m.stop - 1, false);
+    else goAllSR();
+  });
   stage.appendChild(b);
   srPins.push(b);
 });
@@ -3193,6 +3264,16 @@ function switchView(name){
 document.querySelectorAll(".tab-btn").forEach(function(b){
   b.addEventListener("click", function(){ switchView(b.getAttribute("data-view")); });
 });
+/* Del mapa a la lista completa de single-rider en Info */
+function goAllSR(){
+  switchView("info");
+  requestAnimationFrame(function(){
+    var sec = document.getElementById("todas-sr");
+    if (sec) sec.scrollIntoView({behavior: reducedMotion ? "auto" : "smooth", block:"start"});
+  });
+}
+var srAllBtn = document.getElementById("srAllBtn");
+if (srAllBtn) srAllBtn.addEventListener("click", goAllSR);
 
 /* Próximas paradas en la pestaña Hoy */
 function renderNext(){
